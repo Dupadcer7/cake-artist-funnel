@@ -44,27 +44,28 @@ try{db.exec("ALTER TABLE conversations ADD COLUMN detected_country TEXT");}catch
 try{db.exec("ALTER TABLE conversations ADD COLUMN remarketing_source INTEGER NOT NULL DEFAULT 0");}catch{}
 
 const seedPrices: Array<[string,string,string,string|null,string|null,string|null,string|null,boolean,string[],string[],boolean,boolean,number]> = [
- ["Colombia","COP","$117.500 COP","218136","117500","$218.136 COP","$117.500 COP",true,["Tarjeta de crédito","Tarjeta de débito","PayPal","Nequi","Efecty","Bancolombia","PSE"],["Tarjeta de crédito","PayPal","Nequi","Efecty","Bancolombia","PSE"],true,false,1],
- ["México","MXN","$793,44 MXN","1189","793.44","$1.189 MXN","$793,44 MXN",true,["Tarjeta de crédito","Tarjeta de débito","PayPal","SPEI","Mercado Pago","OXXO"],["Tarjeta de crédito","Tarjeta de débito","PayPal","SPEI","Mercado Pago","OXXO"],true,false,2],
- ["Costa Rica","CRC","₡16.780","31279","16780","₡31.279","₡16.780",true,["Tarjeta de crédito","PayPal"],["Tarjeta de crédito","PayPal"],true,false,3],
+ ["Colombia","COP","$ 130.902","218136","117500","$218.136 COP","$ 130.902",true,["Tarjeta de crédito","Tarjeta de débito","PayPal","Nequi","Efecty","Bancolombia","PSE"],["Tarjeta de crédito","PayPal","Nequi","Efecty","Bancolombia","PSE"],true,false,1],
+ ["México","MXN","$845.64 MX","1189","793.44","$1.189 MXN","$845.64 MX",true,["Tarjeta de crédito","Tarjeta de débito","PayPal","SPEI","Mercado Pago","OXXO"],["Tarjeta de crédito","Tarjeta de débito","PayPal","SPEI","Mercado Pago","OXXO"],true,false,2],
+ ["Costa Rica","CRC","₡16.392","31279","16392","₡31.279","₡16.392",true,["Tarjeta de crédito","PayPal"],["Tarjeta de crédito","PayPal"],true,false,3],
  ["Guatemala","GTQ","Q284,00",null,"284.00",null,"Q284,00",false,["Tarjeta de crédito","Tarjeta de débito","PayPal"],["Tarjeta de crédito","Tarjeta de débito","PayPal"],false,false,4],
- ["Honduras","HNL","L992,00",null,"992.00",null,"L992,00",false,["Tarjeta de crédito","Tarjeta de débito","PayPal"],["Tarjeta de crédito","Tarjeta de débito","PayPal"],false,false,5],
+ ["Honduras","HNL","L994",null,"994",null,"L994",false,["Tarjeta de crédito","Tarjeta de débito","PayPal"],["Tarjeta de crédito","Tarjeta de débito","PayPal"],false,false,5],
  ["El Salvador","USD","US$35,00",null,"35.00",null,"US$35,00",false,["Tarjeta de crédito","Tarjeta de débito","PayPal"],["Tarjeta de crédito","Tarjeta de débito","PayPal"],false,false,6],
  ["Panamá","USD","B/.37,00",null,"37.00",null,"B/.37,00",false,["Tarjeta de crédito","Tarjeta de débito","PayPal"],["Tarjeta de crédito","Tarjeta de débito","PayPal"],false,false,7],
- ["República Dominicana","DOP","RD$2.267,00",null,"2267.00",null,"RD$2.267,00",false,["Tarjeta de crédito","Tarjeta de débito","PayPal"],["Tarjeta de crédito","Tarjeta de débito","PayPal"],false,false,8],
+ ["República Dominicana","DOP","RD$2.210",null,"2210",null,"RD$2.210",false,["Tarjeta de crédito","Tarjeta de débito","PayPal"],["Tarjeta de crédito","Tarjeta de débito","PayPal"],false,false,8],
  ["Ecuador","USD","US$35,00",null,"35.00",null,"US$35,00",false,["Tarjeta de crédito","Tarjeta de débito","PayPal"],["Tarjeta de crédito","Tarjeta de débito","PayPal"],false,false,9],
  ["Perú","PEN","S/129,00",null,"129.00",null,"S/129,00",false,["Tarjeta de crédito","Tarjeta de débito","PayPal","PagoEfectivo","Yape"],["Tarjeta de crédito","Tarjeta de débito","PayPal","PagoEfectivo","Yape"],false,false,10],
- ["Chile","CLP","$43.232 CLP","63742","43232","$63.742 CLP","$43.232 CLP",true,["Tarjeta de crédito","Tarjeta de débito","PayPal","Sencillito","Servipag","MACH"],["Tarjeta de crédito","Tarjeta de débito","PayPal","Sencillito","Servipag","MACH"],true,false,11],
- ["Argentina","ARS","$62.157 ARS","104405","62157","$104.405 ARS","$62.157 ARS",true,["Tarjeta de crédito","Tarjeta de débito","PayPal","Mercado Pago"],["Tarjeta de crédito","Tarjeta de débito","PayPal","Mercado Pago"],true,false,12],
- ["Uruguay","UYU","$U 1.487,00",null,"1487.00",null,"$U 1.487,00",false,["Tarjeta de crédito","Tarjeta de débito","PayPal"],["Tarjeta de crédito","Tarjeta de débito","PayPal"],false,false,13],
- ["Paraguay","PYG","₲210.889",null,"210889",null,"₲210.889",false,["Tarjeta de crédito","Tarjeta de débito","PayPal"],["Tarjeta de crédito","Tarjeta de débito","PayPal"],false,false,14],
- ["Bolivia","BOB","Bs 432,00",null,"432.00",null,"Bs 432,00",false,["Tarjeta de crédito","Tarjeta de débito","PayPal"],["Tarjeta de crédito","Tarjeta de débito","PayPal"],false,false,15],
- ["Brasil","BRL","R$181,67",null,"181.67",null,"R$181,67",false,["Tarjeta de crédito","Tarjeta de débito","PayPal","PIX","Boleto","NuPay","Apple Pay","Tarjeta + PIX"],["Tarjeta de crédito","Tarjeta de débito","PayPal","PIX","Boleto","NuPay","Apple Pay"],false,false,16],
+ ["Chile","CLP","$45.746 CLP","63742","45746","$63.742 CLP","$45.746 CLP",true,["Tarjeta de crédito","Tarjeta de débito","PayPal","Sencillito","Servipag","MACH"],["Tarjeta de crédito","Tarjeta de débito","PayPal","Sencillito","Servipag","MACH"],true,false,11],
+ ["Argentina","ARS","$67.789 ARS","104405","67789","$104.405 ARS","$67.789 ARS",true,["Tarjeta de crédito","Tarjeta de débito","PayPal","Mercado Pago"],["Tarjeta de crédito","Tarjeta de débito","PayPal","Mercado Pago"],true,false,12],
+ ["Uruguay","UYU","$1.497",null,"1497",null,"$1.497",false,["Tarjeta de crédito","Tarjeta de débito","PayPal"],["Tarjeta de crédito","Tarjeta de débito","PayPal"],false,false,13],
+ ["Paraguay","PYG","₲236.334",null,"236334",null,"₲236.334",false,["Tarjeta de crédito","Tarjeta de débito","PayPal"],["Tarjeta de crédito","Tarjeta de débito","PayPal"],false,false,14],
+ ["Bolivia","BOB","Bs 439",null,"439",null,"Bs 439",false,["Tarjeta de crédito","Tarjeta de débito","PayPal"],["Tarjeta de crédito","Tarjeta de débito","PayPal"],false,false,15],
+ ["Brasil","BRL","R$220",null,"220",null,"R$220",false,["Tarjeta de crédito","Tarjeta de débito","PayPal","PIX","Boleto","NuPay","Apple Pay","Tarjeta + PIX"],["Tarjeta de crédito","Tarjeta de débito","PayPal","PIX","Boleto","NuPay","Apple Pay"],false,false,16],
  ["Estados Unidos","USD","US$35,00",null,"35.00",null,"US$35,00",false,["Tarjeta de crédito","Tarjeta de débito","PayPal","Apple Pay","PayPal Credit","Pay in 4","Venmo","Klarna"],["Tarjeta de crédito","Tarjeta de débito","PayPal","Apple Pay","PayPal Credit","Pay in 4","Venmo","Klarna"],false,false,17],
  ["Puerto Rico","USD","US$35,00",null,"35.00",null,"US$35,00",false,["Tarjeta de crédito","Tarjeta de débito","PayPal"],["Tarjeta de crédito","Tarjeta de débito","PayPal"],false,false,18],
- ["España","EUR","€35,00",null,"35.00",null,"€35,00",false,["Tarjeta de crédito","Tarjeta de débito","PayPal","Google Pay","SEPA","SeQura","Klarna"],["Tarjeta de crédito","Tarjeta de débito","PayPal","Google Pay","SEPA","SeQura","Klarna"],false,false,19],
+ ["España","EUR","€41,14",null,"41.14",null,"€41,14",false,["Tarjeta de crédito","Tarjeta de débito","PayPal","Google Pay","SEPA","SeQura","Klarna"],["Tarjeta de crédito","Tarjeta de débito","PayPal","Google Pay","SEPA","SeQura","Klarna"],false,false,19],
  ["Cuba","","",null,null,null,"",false,[],[],false,true,20], ["Haití","","",null,null,null,"",false,[],[],false,true,21],
- ["Venezuela","","",null,null,null,"",false,[],[],false,true,22], ["Nicaragua","","",null,null,null,"",false,[],[],false,true,23]
+ ["Venezuela","","",null,null,null,"",false,[],[],false,true,22], ["Nicaragua","","",null,null,null,"",false,[],[],false,true,23],
+ ["Otros países","USD","US$35,00",null,"35.00",null,"US$35,00",false,[],[],false,false,24]
 ];
 const insertPrice = db.prepare(`INSERT OR IGNORE INTO country_prices (country,currency,display_price,regular_price,offer_price,regular_price_display,offer_price_display,promotion_active,supported_payment_methods,enabled_payment_methods,official,excluded,sort_order,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`);
 for (const p of seedPrices) insertPrice.run(p[0],p[1],p[2],p[3],p[4],p[5],p[6],p[7]?1:0,JSON.stringify(p[8]),JSON.stringify(p[9]),p[10]?1:0,p[11]?1:0,p[12],Date.now());

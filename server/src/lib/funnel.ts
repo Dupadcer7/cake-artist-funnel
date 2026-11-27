@@ -131,7 +131,11 @@ function extractCountry(raw: string, prices: Price[]) {
 }
 
 function configuredPrice(state: ConversationState, prices: Price[]) {
-  return state.country ? prices.find((item) => item.country === state.country) ?? null : null;
+  if (!state.country) return null;
+  const direct = prices.find((item) => item.country === state.country);
+  if (direct) return direct;
+  // País no configurado y no excluido: precio internacional en dólares (US$35).
+  return prices.find((item) => item.country === "Otros países") ?? null;
 }
 
 function unavailablePricePlan(state: ConversationState, price: Price | null): ReplyPlan {
@@ -152,7 +156,11 @@ function priceSteps(state: ConversationState, prices: Price[]): { steps: ReplySt
   if (!price || price.excluded) return { steps: [], price };
   state.priceViewed = true;
   state.currentStage = "PRICE";
-  const steps: ReplyStep[] = [actionStep("SHOW_PRICE")];
+  const steps: ReplyStep[] = [];
+  if (price.country === "Otros países" && state.country && state.country !== "Otros países") {
+    steps.push(textStep(`Tu país (${state.country}) no está en la lista de precios locales, pero no te quedas por fuera 💖 Para ti el precio es en dólares: US$35, y al inscribirte Hotmart te muestra los medios de pago disponibles para tu país.`));
+  }
+  steps.push(actionStep("SHOW_PRICE"));
   if (!state.checkoutVideoViewed) {
     steps.push(actionStep("SHOW_CHECKOUT_VIDEO"));
   }

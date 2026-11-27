@@ -64,6 +64,6 @@ export function fullProductKnowledgeContext(prices: Price[], specialBonusesActiv
     `Bonos oficiales incluidos: ${JSON.stringify(PRODUCT_KNOWLEDGE.officialBonuses)}`,
     `Bonos especiales de cierre: ${JSON.stringify(PRODUCT_KNOWLEDGE.specialBonuses)}. Promoción de bonos especiales activa: ${specialBonusesActive ? "sí" : "no"}. Si no está activa, no afirmes que se incluyen.`,
     `Precios y métodos de pago configurados por país: ${JSON.stringify(configuredPrices)}`,
-    "Reglas de precisión: menciona únicamente enabledPaymentMethods; un método soportado por Hotmart pero no habilitado no está disponible. No afirmes un porcentaje salvo que discountPercentOfficial lo confirme. No menciones cupones salvo que promotionActive sea true y availableCoupons tenga un valor confirmado. Los países marcados excluded no tienen precio ni medios confirmados.",
+    "Reglas de precisión: menciona únicamente enabledPaymentMethods; un método soportado por Hotmart pero no habilitado no está disponible. No afirmes un porcentaje salvo que discountPercentOfficial lo confirme. No menciones cupones salvo que promotionActive sea true y availableCoupons tenga un valor confirmado. Los países marcados excluded no tienen precio ni medios confirmados. Si el país de la persona no está en la lista de precios y no es Cuba, Haití, Venezuela ni Nicaragua, el precio es US$35 (dólares) y puede inscribirse por Hotmart con los medios disponibles en su país.",
   ].join("\n");
 }
